@@ -123,6 +123,7 @@ function App() {
     {mobileOpen && <div className="scrim" onClick={() => setMobileOpen(false)} />}
     <main className={`main-content ${active === 'calculator' ? 'calculator-page' : ''}`}>
       <header className="topbar"><button className="mobile-menu" onClick={() => setMobileOpen(true)}><Menu size={22} /></button><div className="breadcrumbs"><span>Espacio de trabajo</span><b>/</b><strong>{nav.find((item) => item.id === active)?.label ?? 'Configuración'}</strong></div><div className="top-actions"><span className="reference"><span className="status-dot" /> Valores de referencia</span><button className="icon-button"><CircleHelp size={19} /></button></div></header>
+      <div className="mobile-workspace-nav" aria-label="Espacio de trabajo móvil">{nav.map(({ id, label, icon: Icon }) => <button key={id} className={active === id ? 'active' : ''} onClick={() => setActive(id)}><Icon size={18} /><span>{id === 'calculator' ? 'Calcular' : id === 'printers' ? 'Impresoras' : id === 'materials' ? 'Materiales' : 'Cotizaciones'}</span></button>)}</div>
       <div className="page-wrap">
         {active === 'calculator' ? <>
           <section className="hero"><div><div className="eyebrow"><Sparkles size={15} /> CALCULADORA INTELIGENTE</div><h1>¿Cuánto deberías cobrar<br /><span>por tu impresión 3D?</span></h1><p>Calcula el costo real de fabricar tu pieza y define un precio rentable en segundos.</p></div><div className="hero-art"><div className="orbit orbit-a" /><div className="orbit orbit-b" /><div className="cube"><Box size={48} /></div><span className="floating f1"><Bolt size={15} /> Energía</span><span className="floating f2"><TrendingUp size={15} /> Ganancia</span></div></section>
@@ -143,6 +144,7 @@ function App() {
           </section>
           <section className="insights"><Insight icon={<Wallet />} title="Costo real" text="Incluye material, energía, máquina y riesgo de fallo." /><Insight icon={<TrendingUp />} title="Precio recomendado" text={`Con un margen de ${margin}% para que tu negocio sea rentable.`} /><Insight icon={<Info />} title="Valores editables" text="Personaliza cada dato desde Configuración." /></section>
         </> : <ManagementView active={active} printers={printers} materials={materials} quotes={quoteHistory} setShowAddPrinter={setShowAddPrinter} setShowAddMaterial={setShowAddMaterial} setEditingMaterial={setEditingMaterial} />}
+        <footer className="mobile-footer"><span>PRINTCOST · Eber Cristobal Mena</span><div><a href="https://www.youtube.com/@EberCristobal" target="_blank" rel="noreferrer"><FaYoutube size={18} /> YouTube</a><a href="https://wa.me/51990064581" target="_blank" rel="noreferrer"><FaWhatsapp size={18} /> WhatsApp</a></div></footer>
       </div>
     </main>
     {showAddPrinter && <AddPrinter onClose={() => setShowAddPrinter(false)} onAdd={(printer) => { setPrinters([...printers, printer]); setPrinterId(printer.id); setShowAddPrinter(false) }} />}
